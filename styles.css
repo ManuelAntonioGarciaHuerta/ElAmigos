@@ -1,0 +1,393 @@
+/* ====== GENERAL ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: 
+        url("https://www.transparenttextures.com/patterns/stardust.png") repeat,
+        radial-gradient(circle at center, #0a111a 0%, #020305 100%);
+    background-attachment: fixed;
+    color: #fff;
+}
+
+/* ====== HEADER ====== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a1a1a;
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 255, 200, 0.2);
+    border-bottom: 2px solid rgba(0, 255, 200, 0.25);
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    width: 100%;
+    background: radial-gradient(circle, rgba(0,255,200,0.5) 0%, transparent 70%);
+    filter: blur(8px);
+    opacity: 0.8;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #00ff9d;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 400;
+    transition: 0.3s;
+}
+
+.menu li a:hover,
+.menu li a.active {
+    color: #00ff9d;
+}
+
+.icons {
+    display: flex;
+    gap: 20px;
+    font-size: 1.3rem;
+}
+
+/* ---------- ORDENADOR ---------- */
+.sort-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 20px 50px;
+    gap: 10px;
+}
+
+.sort-section label {
+    color: #ccc;
+}
+
+.sort-section select {
+    background-color: #1b1b1f;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+/* ---------- TARJETAS DE JUEGOS ---------- */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 juegos por fila */
+    gap: 25px;
+    padding: 40px 80px;
+    justify-content: center;
+}
+
+.game-card {
+    background-color: #1c1c21;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.game-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: block;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0, 255, 157, 0.4);
+}
+
+.image-placeholder {
+    background: linear-gradient(135deg, #292929, #1b1b1f);
+    color: #999;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.game-card h3 {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+/* ---------- PAGINACIÓN ---------- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0 50px 0;
+    gap: 10px;
+}
+
+.pagination a {
+    color: #ccc;
+    text-decoration: none;
+    background-color: #1b1b1f;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.pagination a:hover {
+    background-color: #00ff9d;
+    color: #000;
+}
+
+.pagination a.active {
+    background-color: #00ff9d;
+    color: #000;
+    font-weight: 600;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+footer {
+    background-color: #1b1b1f;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1200px) {
+    .games-grid {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 30px 60px;
+    }
+}
+
+@media (max-width: 900px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
+
+.games-list-container {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 20px;
+    background: rgba(0, 255, 200, 0.2);
+    border-radius: 20px;
+}
+
+.games-list-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.games-list {
+    list-style: none;
+    padding: 0;
+}
+
+.game-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: rgba(10, 15, 26, 0.6);
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.game-item:hover {
+    transform: scale(1.02);
+}
+
+.game-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.game-item span {
+    font-size: 1.1em;
+    color: #fff;
+    font-weight: 500;
+}
+
+
+/* ====== COLECCIONES ====== */
+.colecciones-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 40px 80px;
+    justify-content: center;
+}
+
+.coleccion-card {
+    background-color: rgba(0, 255, 200, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.coleccion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 18px rgba(0, 255, 157, 0.4);
+}
+
+.coleccion-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.coleccion-card h3 {
+    margin: 12px 0;
+    color: #fff;
+}
+
+/* ====== JUEGOS DENTRO DE UNA COLECCIÓN ====== */
+.juegos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 40px 80px;
+    justify-content: center;
+}
+
+.juego-card {
+    background-color: #1c1c21;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.juego-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0, 255, 157, 0.4);
+}
+
+.juego-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.juego-card h4 {
+    margin: 10px 0;
+    color: #fff;
+}
+
+/* ====== BOTÓN REGRESAR ====== */
+#btnRegresar {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #00ff9d;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#btnRegresar:hover {
+    background: #00d589;
+}
+
+.categorias-page .colecciones-container {
+    grid-template-columns: repeat(3, 1fr); /* 3 tarjetas por fila */
+    gap: 30px;
+    padding: 40px 50px; /* menos padding para que las tarjetas tengan más espacio */
+}
+
+.categorias-page .categorias-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    padding: 40px 50px;
+}
+.categorias-page .categorias-container .coleccion-card {
+    min-width: 300px;
+}
+
+/* ===== FIX SOLO PARA juegos.html ===== */
+
+.games-list-container .game-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.games-list-container .game-card img {
+    width: 200px !important;
+    height: 120px !important;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.games-list-container .game-card h3 {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+
+

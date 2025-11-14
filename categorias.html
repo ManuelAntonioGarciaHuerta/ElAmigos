@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías - ElAmigos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="categorias-page">
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🎮</span>
+    <h1>ElAmigos</h1>
+  </div>
+  <ul class="menu">
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="juegos.html">Juegos</a></li>
+    <li><a href="colecciones.html">Colecciones</a></li>
+    <li><a href="categorias.html" class="active">Categorías</a></li>
+  </ul>
+  <div class="icons">
+    <span>🔍</span>
+    <span>⚙️</span>
+  </div>
+</header>
+
+<main>
+  <h2 id="titulo">Categorías</h2>
+
+  <!-- Contenedor de categorías -->
+  <div id="categoriasContainer" class="colecciones-container"></div>
+
+  <!-- Contenedor de juegos filtrados -->
+  <div id="juegosContainer" class="juegos-container" style="display:none;"></div>
+
+  <!-- Botón regresar -->
+  <button id="btnRegresar" style="display:none;">⬅️ Regresar</button>
+</main>
+
+<script src="index.js"></script>
+
+<script>
+  const categoriasContainer = document.getElementById("categoriasContainer");
+  const juegosContainer = document.getElementById("juegosContainer");
+  const btnRegresar = document.getElementById("btnRegresar");
+  const titulo = document.getElementById("titulo");
+
+  // Obtener lista de categorías únicas
+  const categorias = [...new Set(games.map(g => g.categoria).filter(Boolean))];
+
+  // Mostrar categorías principales
+  function mostrarCategorias() {
+    titulo.textContent = "Categorías";
+    categoriasContainer.innerHTML = "";
+    juegosContainer.style.display = "none";
+    categoriasContainer.style.display = "grid";
+    btnRegresar.style.display = "none";
+
+    categorias.forEach(cat => {
+      const div = document.createElement("div");
+      div.className = "coleccion-card";
+      div.innerHTML = `<h3>${cat}</h3>`;
+      div.addEventListener("click", () => verCategoria(cat));
+      categoriasContainer.appendChild(div);
+    });
+  }
+
+  // Mostrar juegos según categoría
+  function verCategoria(nombre) {
+    const juegosFiltrados = games.filter(g => g.categoria === nombre);
+
+    categoriasContainer.style.display = "none";
+    juegosContainer.style.display = "grid";
+    btnRegresar.style.display = "block";
+    titulo.textContent = `Categoría: ${nombre}`;
+    juegosContainer.innerHTML = "";
+
+    juegosFiltrados.forEach(game => {
+      const div = document.createElement("div");
+      div.className = "juego-card";
+
+      div.innerHTML = `
+        <img src="${game.img}" alt="${game.name}">
+        <h4>${game.name}</h4>
+      `;
+
+      // 👉 HACER CLICK Y ABRIR EL DETALLE DEL JUEGO
+      div.addEventListener("click", () => {
+        // Guardar el juego seleccionado
+        localStorage.setItem("selectedGame", JSON.stringify(game));
+
+        // Guardar de dónde venimos
+        localStorage.setItem("lastPage", "categorias.html");
+
+        // Redirigir al detalle
+        window.location.href = "detalle.html";
+      });
+
+      juegosContainer.appendChild(div);
+    });
+  }
+
+  btnRegresar.addEventListener("click", mostrarCategorias);
+
+  mostrarCategorias();
+</script>
+
+<footer>
+  <p>© 2025 ElAmigos. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
+

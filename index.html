@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElAmigos - Tu Portal de Juegos</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===========================
+           ESTILOS GENERALES
+        ============================ */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 255, 200, 0.397),   /* antes 0.2 → ahora más suave */
+        rgba(32, 32, 32, 0.92)
+    );
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+
+        /* Fondo animado */
+        @keyframes bgMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* ===========================
+           HEADER
+        ============================ */
+        header {
+            display: flex;
+            justify-content: center; /* ✨ Centrar título */
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeDown 1.5s ease;
+        }
+
+        .logo h1 {
+            font-size: 3.5rem; /* Más grande */
+            font-weight: 700;
+            text-shadow: 0 0 10px #00ffc8, 0 0 30px #00ffc8;
+            animation: neonPulse 2.5s infinite alternate;
+        }
+
+        /* Animaciones */
+        @keyframes neonPulse {
+            0% { text-shadow: 0 0 10px #00ffc8; }
+            100% { text-shadow: 0 0 25px #00ffc8, 0 0 45px #00ffc8; }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===========================
+           CONTENIDO PRINCIPAL
+        ============================ */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeIn 1.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        main h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 12px #00ffc8;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        main p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        /* ===========================
+           BOTÓN ANIMADO
+        ============================ */
+        .btn {
+            margin-top: 25px;
+            background-color: #00ffc8;
+            color: #0a0f1a;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            box-shadow: 0 0 10px #00ffc8, 0 0 20px #00ffc8;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px #00ffc8; }
+            100% { box-shadow: 0 0 25px #00ffc8, 0 0 45px #00ffc8; }
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #00d0a0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(0,0,0,0.5);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🎮</span>
+            <h1>ElAmigos</h1>
+        </div>
+    </header>
+
+    <main>
+        <h1>¡Bienvenido a ElAmigos!</h1>
+        <p>Descubre, juega y comparte tus videojuegos favoritos. Explora nuestras colecciones y encuentra los juegos que más te gustan.</p>
+
+        <p>Manuel Antonio García Huerta</p>
+        <p>Angel Ramos Salazar</p>
+        <p>Angel Alberto Guevara Ramirez</p>
+        <p>Jesus Alfonso Nava Feria</p>
+        <p>Karla Patricia Mojica Espejel</p>
+        <p>Mauricio Solis Ruiz</p>
+
+        <a href="inicio.html" class="btn">Entrar</a>
+    </main>
+
+    <footer>
+        <p>© 2025 ElAmigos. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Juego</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #0a0f1a;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    .detalle-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 1rem;
+        text-align: center;
+    }
+    .detalle-container img {
+        width: 100%;
+        max-width: 600px;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin: 1rem auto;
+        display: block;
+    }
+    h1 {
+        margin-bottom: 1rem;
+    }
+    p {
+        font-size: 1.2rem;
+        line-height: 1.5;
+    }
+
+    /* BOTÓN DE VOLVER */
+    .back {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.5rem 1rem;
+        background-color: #00ffc8;
+        color: #000;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+        text-decoration: none;
+    }
+</style>
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🎮</span>
+            <h1>ElAmigos</h1>
+        </div>
+    </header>
+
+    <main>
+        <div class="detalle-container" id="detalleContainer">
+            <!-- Aquí se mostrará la info del juego -->
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 ElAmigos. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const container = document.getElementById('detalleContainer');
+
+        // Obtener el juego seleccionado del localStorage
+        const game = JSON.parse(localStorage.getItem('selectedGame'));
+
+        if (game) {
+            container.innerHTML = `
+                <h1>${game.name}</h1>
+                <img src="${game.img}" alt="${game.name}">
+                <p>${game.descripcion}</p>
+                <button onclick="history.back()" class="back">⬅ Volver</button>
+            `;
+        } else {
+            container.innerHTML = `
+                <p>No se encontró información del juego.</p>
+                <button onclick="history.back()" class="back">⬅ Volver</button>
+            `;
+        }
+    </script>
+</body>
+</html>
+

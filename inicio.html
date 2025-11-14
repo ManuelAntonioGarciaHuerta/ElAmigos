@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElAmigos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🎮</span>
+            <h1>ElAmigos</h1>
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="inicio.html" class="active">Inicio</a></li>
+                <li><a href="juegos.html">Juegos</a></li>
+                <li><a href="colecciones.html">Colecciones</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+            </ul>
+        </nav>
+        <div class="icons">
+            <span class="icon">🔍</span>
+            <span class="icon">👤</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="sort-section">
+            <label for="sort">Ordenar por:</label>
+            <select id="sort">
+                <option>Recién actualizados</option>
+                <option>Más populares</option>
+                <option>Más descargados</option>
+            </select>
+        </div>
+
+        <section class="games-grid" id="gamesContainer">
+            <!-- Los juegos se insertan aquí dinámicamente -->
+        </section>
+
+        <!-- PAGINACIÓN CON BOTONES ANTERIOR / SIGUIENTE -->
+        <div class="pagination" id="pagination">
+            <a href="#" id="prevPage">⟨ Anterior</a>
+            <span id="pages"></span>
+            <a href="#" id="nextPage">Siguiente ⟩</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 ElAmigos. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Script externo -->
+    <script src="index.js"></script>
+    <script>
+        // Evento click global en las tarjetas
+        const gamesContainer = document.getElementById('gamesContainer');
+
+        if (gamesContainer) {
+            gamesContainer.addEventListener('click', (e) => {
+                const card = e.target.closest('.game-card');
+                if (!card) return;
+
+                const index = card.getAttribute('data-index');
+                if (index !== null) {
+                    const game = games[parseInt(index)]; // Obtiene el juego correcto
+                    localStorage.setItem('selectedGame', JSON.stringify(game));
+                    window.location.href = 'detalle.html'; // Redirige a la página de detalle
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
